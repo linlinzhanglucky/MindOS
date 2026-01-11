@@ -245,14 +245,14 @@
     <aside class="w-20 lg:w-64 glass-panel border-r border-white/10 flex flex-col justify-between z-50 transition-all duration-300">
         <!-- Logo Area -->
         <div class="p-6 flex items-center justify-center lg:justify-start gap-3">
-            <svg class="w-10 h-10 text-cyan-400 filter drop-shadow-[0_0_12px_rgba(6,182,212,0.8)] animate-pulse-slow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg class="w-10 h-10 text-blue-600 filter drop-shadow-md animate-pulse-slow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 2C8.5 2 6 4.5 6 8C4.5 8.5 3 10 3 12C3 14.5 5 16.5 7.5 16.5C8 18 9.5 19 11.5 19C13.5 19 15 18 15.5 16.5C18 16.5 20 14.5 20 12C20 10 18.5 8.5 17 8C17 4.5 14.5 2 12 2Z" fill="currentColor" opacity="0.9"/>
                 <circle cx="9" cy="10" r="1" fill="white" opacity="0.8"/>
                 <circle cx="15" cy="10" r="1" fill="white" opacity="0.8"/>
                 <path d="M9 13C9.5 14 10.5 14.5 12 14.5C13.5 14.5 14.5 14 15 13" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
             </svg>
             <div class="hidden lg:block">
-                <h1 class="text-lg font-bold font-mono tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-teal-300">NEURO</h1>
+                <h1 class="text-2xl font-bold font-mono tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700">MindOS</h1>
             </div>
         </div>
 
@@ -422,7 +422,7 @@
         
         <!-- Top Header -->
         <header class="w-full glass-panel border-b border-white/10 px-8 py-4 flex justify-between items-center z-40 sticky top-0">
-            <h2 class="text-lg font-bold text-white font-mono hidden md:block">Command Center</h2>
+            <h2 class="text-lg font-bold text-blue-900 font-mono hidden md:block">MindOS 1.0</h2>
             
             <!-- Binaural Mode Toggle -->
             <button onclick="toggleBinaural()" id="btnBinaural" class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800 border border-slate-600 hover:border-cyan-500 transition-all text-xs font-mono text-gray-300 group ml-auto">
@@ -525,6 +525,23 @@
                             <ellipse cx="400" cy="420" rx="100" ry="50" fill="url(#occipital-gradient)" opacity="0.8" class="group-hover:opacity-100 transition-opacity"/>
                             <text x="400" y="425" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" class="pointer-events-none drop-shadow-md">OCCIPITAL</text>
                             <text x="400" y="445" text-anchor="middle" fill="#f3e8ff" font-size="10" font-weight="500" class="pointer-events-none drop-shadow-sm">Vision Board</text>
+                        </g>
+
+                        <!-- 6. Broca's Area (Teal) - Imposter Shield -->
+                        <g class="cursor-pointer group hover:scale-105 transition-transform" 
+                           onclick="openImposterShield()" 
+                           onmouseenter="updateBrainRegionInfo({
+                               name: 'Broca\'s Area',
+                               color: 'text-teal-600',
+                               icon: '<div class=\'brain-icon-3d\' style=\'background: linear-gradient(135deg, #0d9488, #14b8a6); box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4); width: 60px; height: 60px; border-radius: 50%;\'></div>',
+                               function: 'Language & Confidence',
+                               neurotransmitter: 'Dopamine',
+                               description: 'Broca\'s area is responsible for speech production and language processing. The Imposter Shield activates this region to transform hesitant speech into confident, authoritative communication.',
+                               features: ['Confident speech', 'Language processing', 'Social signaling', 'Self-expression'],
+                               relatedTools: ['Imposter Shield', 'Future Letter']
+                           })">
+                            <circle cx="280" cy="220" r="35" fill="url(#temporal-gradient)" opacity="0.9" class="group-hover:opacity-100 transition-opacity"/>
+                            <text x="280" y="225" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900" class="pointer-events-none drop-shadow-md">BROCA</text>
                         </g>
                     </svg>
 
@@ -1742,121 +1759,8 @@
         </div>
     </div>
 
-    <!-- Modals (Outside main flow) -->
+    <!-- Canvas Logic & Global Exports -->
     <script>
-        // --- 0. GLOBAL CONFIG & HELPERS ---
-        // currentLang is defined later as 'let'
-
-
-        // --- GLOBAL EXPORTS (Fixes Sidebar Click Issues) ---
-        // Expose modal openers to window scope to ensure onclick in sidebar works
-        window.openVisionBoard = function() {
-            document.getElementById('visionModal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('visionModalContent').classList.remove('scale-95', 'opacity-0');
-                document.getElementById('visionModalContent').classList.add('scale-100', 'opacity-100');
-            }, 10);
-        };
-        window.openImposterShield = function() {
-            document.getElementById('imposterModal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('imposterModalContent').classList.remove('scale-95', 'opacity-0');
-                document.getElementById('imposterModalContent').classList.add('scale-100', 'opacity-100');
-            }, 10);
-        };
-        window.openFutureLetter = function() {
-            document.getElementById('futureModal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('futureModalContent').classList.remove('scale-95', 'opacity-0');
-                document.getElementById('futureModalContent').classList.add('scale-100', 'opacity-100');
-            }, 10);
-        };
-        window.openFearSetting = function() {
-            document.getElementById('fearModal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('fearModalContent').classList.remove('scale-95', 'opacity-0');
-                document.getElementById('fearModalContent').classList.add('scale-100', 'opacity-100');
-            }, 10);
-        };
-        window.openVideoStudio = function() {
-            document.getElementById('videoStudioModal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('videoStudioModalContent').classList.remove('scale-95', 'opacity-0');
-                document.getElementById('videoStudioModalContent').classList.add('scale-100', 'opacity-100');
-            }, 10);
-        };
-        // Spotify / Music Studio
-        window.openMusicStudio = function() {
-             document.getElementById('sunoModal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('sunoModalContent').classList.remove('scale-95', 'opacity-0');
-                document.getElementById('sunoModalContent').classList.add('scale-100', 'opacity-100');
-            }, 10);
-        };
-        window.openSunoStudio = window.openMusicStudio; 
-
-        // --- VIDEO STUDIO HELPERS ---
-        function clearVideoImage() {
-            const preview = document.getElementById('videoImagePreview');
-            const input = document.getElementById('videoImageInput');
-            preview.classList.add('hidden');
-            input.value = ''; 
-        }
-        function handleVideoImage(input) {
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    const img = document.getElementById('videoPreviewImg');
-                    img.src = e.target.result;
-                    document.getElementById('videoImagePreview').classList.remove('hidden');
-                }
-                reader.readAsDataURL(input.files[0]);
-            }
-        }
-
-        // --- SPOTIFY HELPER ---
-        function playSpotify(mood) {
-            const player = document.getElementById('spotifyEmbed');
-            const container = document.getElementById('spotifyContainer');
-            let playlistId = "";
-            switch(mood) {
-                case 'focus': playlistId = "37i9dQZF1DWZeKCadgRdKQ"; break; 
-                case 'calm': playlistId = "37i9dQZF1DWZqd5JICZI0u"; break; 
-                case 'energy': playlistId = "37i9dQZF1DX82pCGH5USnM"; break; 
-                case 'sleep': playlistId = "37i9dQZF1DWZd79rJ6a7lp"; break; 
-                default: playlistId = "37i9dQZF1DWZeKCadgRdKQ";
-            }
-            player.src = `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0`;
-            container.classList.remove('hidden');
-        }
-
-        // --- BRAIN MAP HELPER ---
-        function activateBrainRegion(neurotransmitter, region, functionDesc) {
-            const panel = document.getElementById('brainActionPanel');
-            const colorMap = {
-                'Dopamine': 'text-yellow-400',
-                'Serotonin': 'text-blue-400',
-                'Oxytocin': 'text-pink-400',
-                'Endorphins': 'text-purple-400'
-            };
-            const colorClass = colorMap[neurotransmitter] || 'text-white';
-            
-            panel.innerHTML = `
-                <div class="animate-in fade-in zoom-in duration-300">
-                    <h4 class="text-xl font-bold text-white mb-1">${region}</h4>
-                    <p class="text-xs text-slate-400 uppercase tracking-widest mb-4">Function: ${functionDesc}</p>
-                    <div class="mb-6">
-                        <span class="text-4xl block mb-2"><i class="fa-solid fa-bolt ${colorClass}"></i></span>
-                        <h3 class="text-2xl font-bold ${colorClass}">${neurotransmitter}</h3>
-                    </div>
-                    <button onclick="drinkPotion('${neurotransmitter}')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3 rounded-xl transition-all flex items-center gap-2 mx-auto">
-                        <i class="fa-solid fa-play"></i> Activate Neural Protocol
-                    </button>
-                </div>
-            `;
-            document.getElementById('energyResult').classList.add('hidden');
-        }
-
         /* --- 1. NEURO-PARTICLE BACKGROUND (Canvas) --- */
         const canvas = document.getElementById('neuro-canvas');
         const ctx = canvas.getContext('2d');
@@ -3983,6 +3887,43 @@
                 updateBrainRegionInfo(brainRegions.frontal);
             }
         });
+
+        // --- GLOBAL MODAL OPENERS (Ensure these are defined) ---
+        window.openVisionBoard = function() {
+            document.getElementById('visionModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('visionModalContent').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('visionModalContent').classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+        window.openImposterShield = function() {
+            document.getElementById('imposterModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('imposterModalContent').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('imposterModalContent').classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+        window.openFutureLetter = function() {
+            document.getElementById('futureModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('futureModalContent').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('futureModalContent').classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+        window.openFearSetting = function() {
+            document.getElementById('fearModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('fearModalContent').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('fearModalContent').classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+        window.openVideoStudio = function() {
+            document.getElementById('videoStudioModal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('videoStudioModalContent').classList.remove('scale-95', 'opacity-0');
+                document.getElementById('videoStudioModalContent').classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
     </script>
 </body>
 </html>
